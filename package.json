@@ -1,0 +1,14 @@
+{
+  "name": "contextualize-invenira-express",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Activity Provider Contextualize — integração Inven!RA, semana 1",
+  "engines": { "node": ">=22.6.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --experimental-strip-types src/server.ts",
+    "dev": "node --watch --disable-warning=ExperimentalWarning --experimental-strip-types src/server.ts"
+  },
+  "dependencies": { "express": "^5.1.0" },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/node": "^22.0.0", "typescript": "^5.9.0" }
+}
