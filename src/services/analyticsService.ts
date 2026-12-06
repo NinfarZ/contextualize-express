@@ -1,4 +1,5 @@
 import { publicBaseUrl } from '../config.ts';
+import { StudentAnalyticsBuilder } from './studentAnalyticsBuilder.ts';
 
 export function sampleAnalytics(activityID: string) {
   const studentId = '1001';
@@ -6,16 +7,12 @@ export function sampleAnalytics(activityID: string) {
   report.searchParams.set('activityID', activityID);
   report.searchParams.set('studentID', studentId);
 
-  return [{
-    inveniraStdID: studentId,
-    quantAnalytics: [
-      { name: 'Atividade iniciada', value: true },
-      { name: 'Atividade concluída', value: false },
-      { name: 'Frases analisadas', value: 8 },
-      { name: 'Frases compreendidas', value: 5 },
-      { name: 'Frases difíceis', value: 3 },
-      { name: 'Traduções consultadas', value: 2 },
-    ],
-    qualAnalytics: [{ 'Relatório de dificuldades': report.toString() }],
-  }];
+  const analytics = new StudentAnalyticsBuilder(studentId)
+    .withStatus(true, false)
+    .withComprehension(5, 3)
+    .withTranslationsConsulted(2)
+    .withDifficultyReport(report)
+    .build();
+
+  return [analytics];
 }
